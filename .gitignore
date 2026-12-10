@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+lt/
+.lt/
+
+
+# Environment variables
+.env
+!.env.example
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

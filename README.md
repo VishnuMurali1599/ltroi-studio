@@ -1,0 +1,1 @@
+conda activate D:\2\ltroi-studio\backend\.venv
