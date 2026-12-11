@@ -9,6 +9,9 @@ class Settings(BaseSettings):
 
     debug: bool = True
 
+    # this one was newly added 
+    database_url: str
+
     cors_origins: list[str] = [
         "http://localhost:5173"
     ]
@@ -20,4 +23,14 @@ class Settings(BaseSettings):
     )
 
 
+
+
 settings = Settings()
+
+
+
+# from app.core.config import settings
+
+# print(settings.APP_NAME)      # "LTROI Studio"
+# print(settings.DEBUG)         # True (automatically converted from string to bool!)
+# print(settings.DATABASE_URL)  # "postgresql+asyncpg://postgres:..."
