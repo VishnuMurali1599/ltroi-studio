@@ -10,7 +10,8 @@ class Conversation(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     title : Mapped[str] = mapped_column(
-        String(255)
+        String(255),
+        nullable=False
     )
     # created_at : Mapped[DateTime]
     # updated_at : Mapped[DateTime]
@@ -30,12 +31,13 @@ class Conversation(Base):
         nullable=False,
     )
     
+    # Realtionship Declaration
     messages: Mapped[list["Message"]] = relationship(
     # back_populates
-    back_populates="conversation"
+    back_populates="conversation",
     # cascade behavior
     cascade="all, delete-orphan"
-)
+    )
 
 
     

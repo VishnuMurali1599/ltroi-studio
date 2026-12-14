@@ -27,6 +27,8 @@ list_of_files = [
     f"docs/.gitkeep",
     f".gitignore",
     f"README.md",
+    f"backend/app/api/v1/endpoints/__init__.py",
+    f"backend/app/api/v1/endpoints/conversations.py"
 ]
 
 

@@ -1,8 +1,9 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime
+from typing import Optional
 
 class ConversationCreate(BaseModel):
-    title : str
+    title: str
     
 class ConversationResponse(BaseModel):
 
@@ -11,6 +12,10 @@ class ConversationResponse(BaseModel):
     created_at : datetime
     updated_at : datetime
     model_config =  ConfigDict(from_attributes =True)
+
+class ConversationUpdate(BaseModel):
+    title: Optional[str] = None
+
 
 class MessageCreate(BaseModel):
 

@@ -4,6 +4,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api.v1.routes.health import router as health_router
 
+from app.api.v1.endpoints.conversations import router as conversations_router
+
+
+from sqlalchemy import select
+
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
@@ -27,6 +32,13 @@ app.include_router(
     tags=["Health"]
 )
 
+# Register API routes
+app.include_router(
+    conversations_router,
+    prefix="/api/v1/conversations",
+    tags=["Conversations"]
+)
+
 @app.get("/")
 def root():
 
@@ -34,4 +46,6 @@ def root():
         "message": "Welcome to LTROI Studio API",
         "docs": "/docs"
     }
+
+
 

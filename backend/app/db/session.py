@@ -4,6 +4,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 
+
+
 engine = create_engine(
     # Access database URL through settings
     # Consider whether any connection arguments are needed
@@ -26,3 +28,12 @@ SessionLocal = sessionmaker(
     # 5. autoflush
     autoflush=False,
 )
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+    
