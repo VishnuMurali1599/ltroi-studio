@@ -28,7 +28,14 @@ list_of_files = [
     f".gitignore",
     f"README.md",
     f"backend/app/api/v1/endpoints/__init__.py",
-    f"backend/app/api/v1/endpoints/conversations.py"
+    f"backend/app/api/v1/endpoints/conversations.py",
+
+    f"backend/app/agents/base_agent.py",
+    f"backend/app/agents/roi_agent.py",
+    f"backend/app/agents/prompts.py",
+    f"backend/app/tools/roI_tools.py",
+    f"backend/app/schemas/agent.py",
+    f"backend/app/core/llm.py",
 ]
 
 
