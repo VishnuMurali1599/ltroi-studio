@@ -9,3 +9,5 @@ python -m alembic.config init alembic
 
 
 python -m uvicorn app.main:app --reload
+
+python -m tests.test_channel_yoy_service
