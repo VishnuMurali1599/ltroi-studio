@@ -1,30 +1,18 @@
-from pydantic import BaseModel, Field, ValidationError
 from langchain_core.tools import tool
+from app.schemas.roi import ROIInput
+from app.services.roi_calculation_service import ROICalculationService
 
-from pydantic import BaseModel, Field
-from langchain_core.tools import tool
-
-
-class ROIInput(BaseModel):
-    investment: float = Field(
-        ...,
-        gt=0,
-        description="Total marketing investment (must be > 0)"
-    )
-    revenue: float = Field(
-        ...,
-        ge=0,
-        description="Total generated revenue (must be >= 0)"
-    )
+service = ROICalculationService()
 
 
 @tool(args_schema=ROIInput)
-def calculate_roi(investment: float, revenue: float) -> float:
+def calculate_roi(investment: float, revenue: float) -> dict:
     """
-    Calculate standard marketing ROI percentage.
+    Calculate marketing ROI metrics (net gain, ROI percentage, and revenue multiple).
 
     Use this tool when the user asks to calculate ROI
     using marketing investment and generated revenue.
     """
-    roi_percentage = ((revenue - investment) / investment) * 100
-    return round(roi_percentage, 2)
+    input_data = ROIInput(investment=investment, revenue=revenue)
+    result = service.calculate(input_data)
+    return result.model_dump()

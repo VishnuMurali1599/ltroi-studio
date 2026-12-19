@@ -3,7 +3,7 @@ from app.core.llm import llm
 from app.tools.roi_tools import calculate_roi
 from app.agents.prompts import prompt
 from langchain_core.messages import ToolMessage
-
+import json
 
 class ROIAnalysisAgent(BaseAgent):
 
@@ -53,7 +53,8 @@ class ROIAnalysisAgent(BaseAgent):
             # Step 5: Prepare tool result for LLM
             tool_messages.append(
                 ToolMessage(
-                    content=str(result),
+                    # content=str(result),
+                    content=json.dumps(result),
                     tool_call_id=tool_call["id"]
                 )
             )

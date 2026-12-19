@@ -27,7 +27,7 @@ class ROIMetricComparision(BaseModel):
     change_percentage_points : float
 
 class OverallMediaYoYServiceResult(BaseModel):
-    base_year : int,
+    base_year : int
     comparision_year : int
     cost : MetricComparision
     total_sales : MetricComparision
